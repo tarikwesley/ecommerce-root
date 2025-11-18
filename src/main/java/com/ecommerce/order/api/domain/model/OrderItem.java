@@ -18,4 +18,12 @@ public class OrderItem {
     private Integer quantity;
     private BigDecimal unitPrice;
     private BigDecimal subtotal;
+
+    public BigDecimal getSubtotal() {
+        if (unitPrice == null || quantity == null) {
+            return BigDecimal.ZERO;
+        }
+        subtotal = unitPrice.multiply(new BigDecimal(quantity));
+        return subtotal;
+    }
 }

@@ -25,4 +25,10 @@ public class Order {
     private List<OrderItem> items;
     private Address shippingAddress;
     private PaymentInfo paymentInfo;
+
+    public void calculateTotalAmount() {
+        this.totalAmount = items.stream()
+                .map(OrderItem::getSubtotal)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
 }
