@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.UUID;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -12,6 +14,6 @@ import lombok.Setter;
 public class PaymentInfo {
     private String paymentMethod;
     private String cardLastFour;
-    private String transactionId;
+    private String transactionId = UUID.randomUUID().toString();
     private PaymentStatus status = PaymentStatus.PENDING;
 }
