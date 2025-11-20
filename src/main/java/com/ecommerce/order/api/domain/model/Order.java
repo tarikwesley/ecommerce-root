@@ -8,6 +8,8 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.annotation.Version;
+import org.springframework.data.mongodb.core.index.CompoundIndex;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.math.BigDecimal;
@@ -19,11 +21,13 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@CompoundIndex(def = "{'customerId': 1, 'createdAt': -1}")
 public class Order {
     @Id
     private String id;
     private String customerId;
     private String customerEmail;
+    @Indexed
     private OrderStatus status = OrderStatus.PENDING;
     private BigDecimal totalAmount;
     private List<OrderItem> items;
