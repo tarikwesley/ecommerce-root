@@ -1,7 +1,9 @@
 package com.ecommerce.order.api.service;
 
 import com.ecommerce.order.api.domain.model.Order;
+import com.ecommerce.order.api.domain.model.OrderStatus;
 import com.ecommerce.order.api.domain.model.exception.OrderNotFoundException;
+import com.ecommerce.order.api.domain.model.exception.OutOffStockException;
 import com.ecommerce.order.api.dto.request.OrderRequest;
 import com.ecommerce.order.api.dto.response.OrderResponse;
 import com.ecommerce.order.api.mapper.OrderMapper;
@@ -19,8 +21,13 @@ public class OrderService {
     private final OrderMapper orderMapper;
 
     public OrderResponse createNewOrder(OrderRequest orderRequest) {
+        final boolean isStock = Math.random() > 0.5;
+        if (!isStock) {
+            throw new OutOffStockException("Out of stock");
+        }
         final Order order = orderMapper.toEntity(orderRequest);
         order.calculateTotalAmount();
+        order.setStatus(OrderStatus.CONFIRMED);
         orderRepository.save(order);
         return orderMapper.toResponse(order);
     }
