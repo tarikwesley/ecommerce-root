@@ -6,8 +6,8 @@ import com.ecommerce.order.api.service.OrderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -44,9 +44,8 @@ public class OrderController {
         return ResponseEntity.ok(orderService.findByCustomerId(customerId));
     }
 
-    @DeleteMapping("/{id}/cancel")
-    public ResponseEntity<Void> cancelOrder(@PathVariable String id) {
-        orderService.cancelOrder(id);
-        return ResponseEntity.noContent().build();
+    @PatchMapping("/{id}/cancel")
+    public ResponseEntity<OrderResponse> cancelOrder(@PathVariable String id) {
+        return ResponseEntity.ok().body(orderService.cancelOrder(id));
     }
 }

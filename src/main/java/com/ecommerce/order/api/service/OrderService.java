@@ -33,7 +33,7 @@ public class OrderService {
     }
 
     public List<OrderResponse> findAllOrders() {
-        List<Order> allOrders = orderRepository.findAll();
+        final List<Order> allOrders = orderRepository.findAll();
         return allOrders.stream().map(orderMapper::toResponse).toList();
     }
 
@@ -48,7 +48,11 @@ public class OrderService {
                 .stream().map(orderMapper::toResponse).toList();
     }
 
-    public void cancelOrder(String id) {
-        orderRepository.deleteById(id);
+    public OrderResponse cancelOrder(String id) {
+        final Order order = orderRepository.findById(id)
+                .orElseThrow(() -> new OrderNotFoundException("Order not found: " + id));
+        order.setStatus(OrderStatus.CANCELLED);
+        orderRepository.save(order);
+        return orderMapper.toResponse(order);
     }
 }
