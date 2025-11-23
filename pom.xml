@@ -9,10 +9,10 @@
 		<relativePath/>
 	</parent>
 	<groupId>com.ecommerce</groupId>
-	<artifactId>order.api</artifactId>
+	<artifactId>order-api</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>order.api</name>
-	<description>Demo project for Spring Boot</description>
+	<name>order-api</name>
+	<description>Microservice responsible for the complete management of the order life cycle in an e-commerce platform.</description>
 	<url/>
 	<licenses>
 		<license/>
